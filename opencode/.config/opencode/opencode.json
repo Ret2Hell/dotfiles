@@ -19,12 +19,5 @@
     "explore": {
       "model": "openai/gpt-6-luna#max"
     }
-  },
-  "mcp": {
-    "i18n-mcp": {
-      "type": "local",
-      "enabled": true,
-      "command": ["/home/ret2hell/.local/bin/i18n-mcp", "serve", "stdio", "--project", "."]
-    }
   }
 }

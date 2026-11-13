@@ -44,9 +44,8 @@ hl.unbind("SUPER + ALT + K")
 hl.unbind("SUPER + CTRL + RETURN")
 o.bind("SUPER + SHIFT + H", "Herdr", { omarchy = "terminal-herdr" })
 
--- Use a terminal activity monitor shortcut.
+-- Keep the default Super+Shift+T activity monitor shortcut.
 hl.unbind("SUPER + CTRL + T")
-o.bind("SUPER + SHIFT + T", "Activity", { tui = "btop" })
 
 -- Give Tuxedo its own floating-window size without changing btop.
 o.bind("SUPER + SHIFT + U", "Todo (Tuxedo)", "omarchy launch tui --app-id=org.omarchy.tuxedo tuxedo-todo")
@@ -60,12 +59,22 @@ o.bind("SUPER + SHIFT + M", "Betterbird", { launch = "betterbird" })
 
 -- Make the default agent easier to launch.
 hl.unbind("SUPER + SHIFT + CTRL + A")
-o.bind("SUPER + A", "Agent", "omarchy-agent --pick")
+o.rebind("SUPER + A", "Agent", "omarchy-agent --pick")
 
--- strata-installer: file-manager start
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
 hl.unbind("SUPER + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
 hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = "/home/ret2hell/.local/bin/strata" })
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)",
-  "uwsm-app -- /home/ret2hell/.local/bin/strata \"$(omarchy-cmd-terminal-cwd)\"")
--- strata-installer: file-manager end
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.
