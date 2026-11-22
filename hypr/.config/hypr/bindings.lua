@@ -47,9 +47,6 @@ o.bind("SUPER + SHIFT + H", "Herdr", { omarchy = "terminal-herdr" })
 -- Keep the default Super+Shift+T activity monitor shortcut.
 hl.unbind("SUPER + CTRL + T")
 
--- Give Tuxedo its own floating-window size without changing btop.
-o.bind("SUPER + SHIFT + U", "Todo (Tuxedo)", "omarchy launch tui --app-id=org.omarchy.tuxedo tuxedo-todo")
-
 -- Launch Spotifast instead of Spotify.
 o.rebind("SUPER + SHIFT + S", "Spotifast", { launch = "spotifast" })
 
