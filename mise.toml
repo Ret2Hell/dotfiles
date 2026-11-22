@@ -36,10 +36,6 @@ manifest = "git"
 root = "scripts"
 manifest = "git"
 
-[dotfile_groups.spicetify]
-root = "spicetify"
-manifest = "git"
-
 [dotfile_groups.zsh]
 root = "zsh"
 manifest = "git"

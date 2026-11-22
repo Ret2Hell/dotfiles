@@ -78,11 +78,10 @@ dotfile_groups = ["git", "zsh", "nvim"]
 ```
 
 Available groups: `git`, `herdr`, `hypr`, `kitty`, `nvim`, `omarchy`,
-`opencode`, `scripts`, `spicetify`, and `zsh`.
+`opencode`, `scripts`, and `zsh`.
 
-The `scripts` group deploys `~/setup-omarchy-plugins`; the `spicetify` group
-also deploys `~/setup.sh`. Deselecting a group leaves its existing files in
-place until you prune or unapply that group. A local selection replaces the
+The `scripts` group deploys `~/setup-omarchy-plugins`. Deselecting a group
+leaves its existing files in place until you prune or unapply that group. A local selection replaces the
 selection from other configs; it does not extend it.
 
 ## Add a dotfile

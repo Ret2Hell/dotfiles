@@ -1,13 +1,13 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.1-sol",
+  "model": "openai/gpt-6.2-sol",
   "providers": {
     "openai": {
       "settings": {
         "textVerbosity": "low"
       },
       "models": {
-        "gpt-6.1-sol": {
+        "gpt-6.2-sol": {
           "settings": {
             "reasoningEffort": "medium"
           }

@@ -50,9 +50,8 @@ hl.unbind("SUPER + CTRL + T")
 -- Give Tuxedo its own floating-window size without changing btop.
 o.bind("SUPER + SHIFT + U", "Todo (Tuxedo)", "omarchy launch tui --app-id=org.omarchy.tuxedo tuxedo-todo")
 
--- Move Spotify to the former Google Maps shortcut.
-hl.unbind("SUPER + SHIFT + S")
-o.bind("SUPER + SHIFT + S", "Music", { omarchy = "spotify" })
+-- Launch Spotifast instead of Spotify.
+o.rebind("SUPER + SHIFT + S", "Spotifast", { launch = "spotifast" })
 
 hl.unbind("SUPER + SHIFT + M")
 o.bind("SUPER + SHIFT + M", "Betterbird", { launch = "betterbird" })
@@ -61,11 +60,12 @@ o.bind("SUPER + SHIFT + M", "Betterbird", { launch = "betterbird" })
 hl.unbind("SUPER + SHIFT + CTRL + A")
 o.rebind("SUPER + A", "Agent", "omarchy-agent --pick")
 
--- Dictation keys from before Alt + Space and Right Alt became the defaults.
--- Remove these lines to give the keys back to applications.
+-- Use F9 as the only dictation shortcut: press to start, press again to stop.
+hl.unbind("ALT + Alt_R")
+hl.unbind("ALT + SPACE")
+hl.unbind("SUPER + CTRL + X")
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
-  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+  o.rebind("F9", "Toggle dictation", "omarchy-dictation toggle")
 end
 
 -- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
