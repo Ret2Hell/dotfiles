@@ -20,7 +20,7 @@ hdl() {
   emulate -L zsh
 
   if (( $# < 1 )); then
-    print -u2 -r -- "Usage: hdl <c|pi|opencode|other_ai> [<second_ai>]"
+    print -u2 -r -- "Usage: hdl <c|oc|pi|other_ai> [<second_ai>]"
     return 1
   fi
 
@@ -115,15 +115,6 @@ hg() {
   fi
 
   command lazygit "$@"
-}
-
-# yazi
-function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	command yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-	command rm -f -- "$tmp"
 }
 
 # nvim
