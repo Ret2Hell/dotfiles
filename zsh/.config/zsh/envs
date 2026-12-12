@@ -1,7 +1,9 @@
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
 
-export PATH="$HOME/.cache/.bun/bin:$HOME/.local/bin:$PATH"
+# Keep PATH entries unique (z4h already adds ~/.local/bin).
+typeset -U path
+path=(~/.cache/.bun/bin ~/.local/bin $path)
 
 export BAT_THEME=ansi
 export MANROFFOPT="-c"

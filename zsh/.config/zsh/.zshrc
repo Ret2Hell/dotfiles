@@ -76,8 +76,9 @@ autoload -Uz zmv
 setopt glob_dots     # no special treatment for file names with a leading dot
 setopt auto_menu     # press TAB for the second time when the first TAB inserts an unambiguous prefix
 
-# If not running interactively, don't do anything
-[[ $- != *i* ]] && return
-
-# Load personal shell configuration (aliases, functions, environment, tool init)
-z4h source $HOME/.config/zsh/all
+# Load personal shell configuration (environment, aliases, functions, tool init).
+# z4h source compiles each file to .zwc for faster startup.
+for f in envs aliases functions inits; do
+  z4h source $ZDOTDIR/$f
+done
+unset f
