@@ -20,7 +20,7 @@ hdl() {
   emulate -L zsh
 
   if (( $# < 1 )); then
-    print -u2 -r -- "Usage: hdl <c|oc|pi|other_ai> [<second_ai>]"
+    print -u2 -r -- "Usage: hdl <c|oc|other_ai> [<second_ai>]"
     return 1
   fi
 
@@ -78,10 +78,6 @@ hdl() {
 
 hc() {
   hdl c "$@"
-}
-
-hp() {
-  hdl pi "$@"
 }
 
 hg() {

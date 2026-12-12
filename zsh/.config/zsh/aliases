@@ -11,7 +11,7 @@ alias lt='eza --tree --level=2 --long --icons --git'
 alias lta='lt -a'
 
 # Tools
-alias c='claude'
+alias c='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
 alias oc='opencode --auto'
 alias lg='lazygit'
 alias t='tmux attach || tmux new -s Work'
