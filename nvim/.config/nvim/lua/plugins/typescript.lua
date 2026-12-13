@@ -2,7 +2,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
-      -- Keep the TypeScript extra for debugging/icons, but replace its server.
+      -- Keep the TypeScript extra for icons/tooling, but replace its server.
       -- Clear vtsls-only mappings rather than exposing unsupported commands.
       for _, server in ipairs({ "vtsls", "ts_ls", "tsserver", "tsgo", "tsc" }) do
         opts.servers[server] = { enabled = false }
