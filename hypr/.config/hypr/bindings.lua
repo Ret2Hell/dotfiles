@@ -37,25 +37,25 @@ o.bind("SUPER + SHIFT + W", "WhatsApp", { webapp = "https://web.whatsapp.com/", 
 
 hl.unbind("SUPER + SHIFT + ALT + G")
 
--- Remove Tmux shortcuts and move the Herdr launcher.
+-- Remove the Tmux and Herdr TUI shortcuts; Super+Shift+H opens the Herdr app.
 hl.unbind("SUPER + ALT + RETURN")
 hl.unbind("SUPER + ALT + K")
 
 hl.unbind("SUPER + CTRL + RETURN")
-o.bind("SUPER + SHIFT + H", "Herdr", { omarchy = "terminal-herdr" })
+o.bind("SUPER + SHIFT + H", "Herdr", { launch = "herdr-app", focus = "^herdr-app$" })
 
 -- Keep the default Super+Shift+T activity monitor shortcut.
 hl.unbind("SUPER + CTRL + T")
 
--- Launch Spotifast instead of Spotify.
-o.rebind("SUPER + SHIFT + S", "Spotifast", { launch = "spotifast" })
+-- Launch Sonora instead of Spotify.
+o.rebind("SUPER + SHIFT + S", "Sonora", { launch = "sonora" })
 
 hl.unbind("SUPER + SHIFT + M")
 o.bind("SUPER + SHIFT + M", "Betterbird", { launch = "betterbird" })
 
 -- Make the default agent easier to launch.
 hl.unbind("SUPER + SHIFT + CTRL + A")
-o.rebind("SUPER + A", "Agent", "omarchy-agent --pick")
+o.rebind("SUPER + A", "Agent", "omarchy-agent --pick --app-id=org.omarchy.claude")
 
 -- Use F9 as the only dictation shortcut: press to start, press again to stop.
 hl.unbind("ALT + Alt_R")
@@ -65,16 +65,6 @@ if o.dictation_installed and o.dictation_installed() then
   o.rebind("F9", "Toggle dictation", "omarchy-dictation toggle")
 end
 
--- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
-hl.unbind("SUPER + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
-hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
--- flea --default: end.
-
--- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
-o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
--- flea --picker: end.
-
 -- Open Claude Desktop instead of the ChatGPT web app.
 o.rebind("SUPER + SHIFT + A", "Claude", { launch = "claude-desktop", focus = "^com\\.anthropic\\.Claude$" })
+o.bind("SUPER + CTRL + M", "Makase", { panel = "io.github.itsthecsguy.makase" }) -- makase:18f0a49877ddf08ca506.0

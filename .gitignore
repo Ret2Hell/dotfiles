@@ -10,7 +10,5 @@ zsh/.config/zsh/*.zwc
 *.log
 *.bak
 *.bak.*
-herdr/.config/herdr/session.json
-herdr/.config/herdr/release-notes.json
 omarchy/.config/omarchy/current/
 **/node_modules/

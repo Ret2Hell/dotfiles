@@ -7,11 +7,6 @@ dotfiles.root = "~/dotfiles"
 root = "git"
 manifest = "git"
 
-[dotfile_groups.herdr]
-root = "herdr"
-manifest = "git"
-exclude = ["*.log", "session.json", "release-notes.json"]
-
 [dotfile_groups.hypr]
 root = "hypr"
 manifest = "git"

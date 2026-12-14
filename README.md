@@ -10,8 +10,7 @@ Each group's directory mirrors `$HOME`: for example,
 application-managed files can coexist with managed links.
 
 Every group uses `manifest = "git"`: only files in Git's index are deployed.
-Gitignored or untracked files are not deployed. Herdr logs, session state,
-and release notes are also explicitly excluded; Herdr manages these locally.
+Gitignored or untracked files are not deployed.
 
 ## Everyday workflow
 
@@ -77,8 +76,8 @@ All groups apply by default. To select a subset, create an ignored
 dotfile_groups = ["git", "zsh", "nvim"]
 ```
 
-Available groups: `git`, `herdr`, `hypr`, `kitty`, `nvim`, `omarchy`,
-`opencode`, `scripts`, and `zsh`.
+Available groups: `git`, `hypr`, `kitty`, `nvim`, `omarchy`, `opencode`,
+`scripts`, and `zsh`.
 
 The `scripts` group deploys `~/setup-omarchy-plugins`. Deselecting a group
 leaves its existing files in place until you prune or unapply that group. A local selection replaces the
