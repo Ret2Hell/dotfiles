@@ -35,7 +35,7 @@ hdl() {
   fi
 
   if ! out=$(command herdr-app do tab.new "$(jq -nc --arg space "$space" --arg folder "$PWD" \
-      '{space: $space, folder: $folder, argv: ["nvim", "."], focus: false}')" 2>&1); then
+      '{space: $space, folder: $folder, argv: ["nvim"], focus: false}')" 2>&1); then
     print -u2 -r -- "$out"
     return 1
   fi
