@@ -1,4 +1,4 @@
-# Herdr app: <agent> in this tab, `hunk diff --watch` in a background "diff" tab.
+# Herdr app: <agent> in this tab, `hunk diff --watch` and nvim in background tabs.
 # Usage: hdl <agent command...>
 hdl() {
   emulate -L zsh
@@ -18,22 +18,24 @@ hdl() {
     return 1
   fi
 
-  local -a where
-  local out
+  local space out
 
-  # "<space> <tab>" holding this terminal.
-  where=(${=$(command herdr-app ls | jq -r --arg t "${HC_TERMINAL_ID##*/}" '
-    .spaces[] as $s | $s.tabs[] as $tab
-    | select(any($tab.terminals[]; .terminal == $t)) | "\($s.id) \($tab.id)"' | head -1)})
-  if (( ${#where} != 2 )); then
+  # Space holding this terminal.
+  space=$(command herdr-app ls | jq -r --arg t "${HC_TERMINAL_ID##*/}" '
+    .spaces[] | select(any(.tabs[].terminals[]; .terminal == $t)) | .id' | head -1)
+  if [[ -z $space ]]; then
     print -u2 -r -- "hdl: could not find this terminal in the Herdr app."
     return 1
   fi
 
-  command herdr-app do tab.rename "$(jq -nc --arg id "${where[2]}" --arg name "${PWD:t}" '{id: $id, name: $name}')" >/dev/null 2>&1
+  if ! out=$(command herdr-app do tab.new "$(jq -nc --arg space "$space" --arg folder "$PWD" \
+      '{space: $space, folder: $folder, argv: ["hunk", "diff", "--watch"], focus: false}')" 2>&1); then
+    print -u2 -r -- "$out"
+    return 1
+  fi
 
-  if ! out=$(command herdr-app do tab.new "$(jq -nc --arg space "${where[1]}" --arg folder "$PWD" \
-      '{name: "diff", space: $space, folder: $folder, argv: ["hunk", "diff", "--watch"], focus: false}')" 2>&1); then
+  if ! out=$(command herdr-app do tab.new "$(jq -nc --arg space "$space" --arg folder "$PWD" \
+      '{space: $space, folder: $folder, argv: ["nvim", "."], focus: false}')" 2>&1); then
     print -u2 -r -- "$out"
     return 1
   fi
