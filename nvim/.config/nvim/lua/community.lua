@@ -19,19 +19,4 @@ return {
   { import = "astrocommunity.diagnostics.trouble-nvim" },
   { import = "astrocommunity.motion.flash-nvim" },
   { import = "astrocommunity.search.grug-far-nvim" },
-  {
-    -- Move grug-far from <Leader>s to <Leader>r.
-    "AstroNvim/astrocore",
-    opts = function(_, opts)
-      for _, mode in ipairs { "n", "x" } do
-        local maps = opts.mappings[mode] or {}
-        for _, lhs in ipairs(vim.tbl_keys(maps)) do
-          if vim.startswith(lhs, "<Leader>s") then
-            maps["<Leader>r" .. lhs:sub(#"<Leader>s" + 1)] = maps[lhs]
-            maps[lhs] = nil
-          end
-        end
-      end
-    end,
-  },
 }
