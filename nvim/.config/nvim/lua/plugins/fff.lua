@@ -1,4 +1,4 @@
--- <Leader>ff replaces the AstroNvim picker; <Leader>fF and <Leader>/ keep their defaults.
+-- Use fff behind the AstroNvim keys for finding files and text.
 ---@type LazySpec
 return {
   "dmtrKovalenko/fff.nvim",
@@ -9,13 +9,11 @@ return {
     opts = {
       mappings = {
         n = {
-          ["<Leader><Space>"] = { function() require("fff").find_files() end, desc = "Find files (FFF)" },
-          ["<Leader>ff"] = { function() require("fff").find_files() end, desc = "Find files (FFF)" },
-          ["<Leader>s"] = { desc = "Search (FFF)" },
-          ["<Leader>sg"] = { function() require("fff").live_grep() end, desc = "Grep (FFF)" },
-          ["<Leader>sw"] = {
+          ["<Leader>ff"] = { function() require("fff").find_files() end, desc = "Find files" },
+          ["<Leader>fw"] = { function() require("fff").live_grep() end, desc = "Find words" },
+          ["<Leader>fc"] = {
             function() require("fff").live_grep { query = vim.fn.expand "<cword>" } end,
-            desc = "Word under cursor (FFF)",
+            desc = "Find word under cursor",
           },
         },
       },

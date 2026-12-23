@@ -20,8 +20,7 @@ return {
   { import = "astrocommunity.motion.flash-nvim" },
   { import = "astrocommunity.search.grug-far-nvim" },
   {
-    -- Move grug-far from <Leader>s to <Leader>r. This has to stay right after its
-    -- import: plugins/fff.lua is merged later and puts its own keys on <Leader>s.
+    -- Move grug-far from <Leader>s to <Leader>r.
     "AstroNvim/astrocore",
     opts = function(_, opts)
       for _, mode in ipairs { "n", "x" } do
