@@ -9,6 +9,7 @@ return {
     opts = {
       mappings = {
         n = {
+          ["<Leader><Space>"] = { function() require("fff").find_files() end, desc = "Find files" },
           ["<Leader>ff"] = { function() require("fff").find_files() end, desc = "Find files" },
           ["<Leader>fw"] = { function() require("fff").live_grep() end, desc = "Find words" },
           ["<Leader>fc"] = {
