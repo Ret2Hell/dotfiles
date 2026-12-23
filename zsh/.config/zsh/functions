@@ -50,9 +50,5 @@ hc() {
 
 # nvim
 n() {
-  if [ "$#" -eq 0 ]; then
-    command nvim .
-  else
-    command nvim "$@"
-  fi
+  command nvim "$@"
 }
