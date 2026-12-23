@@ -47,8 +47,3 @@ hdl() {
 hc() {
   hdl c "$@"
 }
-
-# nvim
-n() {
-  command nvim "$@"
-}

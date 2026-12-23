@@ -11,6 +11,7 @@ alias lsa='ls -a'
 # Tools
 alias c='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
 alias lg='lazygit'
+alias n='nvim'
 
 # mise
 alias mr='mise run'
