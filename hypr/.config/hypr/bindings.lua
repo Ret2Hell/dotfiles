@@ -43,6 +43,9 @@ hl.unbind("SUPER + ALT + K")
 
 hl.unbind("SUPER + CTRL + RETURN")
 o.bind("SUPER + SHIFT + H", "Herdr", { launch = "herdr-app", focus = "^herdr-app$" })
+o.window("^herdr-app$", { fullscreen = true })
+-- Tag Herdr as a terminal so Super+C/V send Ctrl+Shift+C/V instead of Ctrl+C/V.
+o.window("^herdr-app$", { tag = "+terminal" })
 
 -- Keep the default Super+Shift+T activity monitor shortcut.
 hl.unbind("SUPER + CTRL + T")
@@ -59,6 +62,7 @@ o.rebind("SUPER + A", "Agent", "omarchy-agent --pick --app-id=org.omarchy.claude
 
 -- Use F9 as the only dictation shortcut: press to start, press again to stop.
 hl.unbind("ALT + Alt_R")
+hl.unbind("ISO_Level3_Shift")
 hl.unbind("ALT + SPACE")
 hl.unbind("SUPER + CTRL + X")
 if o.dictation_installed and o.dictation_installed() then
@@ -68,3 +72,18 @@ end
 -- Open Claude Desktop instead of the ChatGPT web app.
 o.rebind("SUPER + SHIFT + A", "Claude", { launch = "claude-desktop", focus = "^com\\.anthropic\\.Claude$" })
 o.bind("SUPER + CTRL + M", "Makase", { panel = "io.github.itsthecsguy.makase" }) -- makase:18f0a49877ddf08ca506.0
+
+-- Open Recto, or go to its window if it is already open.
+o.bind("SUPER + SHIFT + R", "Recto", { launch = "recto", focus = "^recto$" })
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
+do
+  local rebind = o.rebind or function(keys, ...) hl.unbind(keys) o.bind(keys, ...) end
+  rebind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+  rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+end
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.

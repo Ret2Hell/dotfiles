@@ -1,34 +1,35 @@
 {
   "bar": {
-    "centerAnchor": "tmn73.calendar",
+    "background": "none",
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators"
-        },
-        {
-          "id": "tmn73.calendar",
+          "agendaPlacement": "beside",
           "birthYear": 2003,
+          "duringEvent": "firstMinutes",
           "format": "dddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "hideDeclined": true,
+          "id": "tmn73.calendar",
+          "language": "en",
           "lifeExpectancy": 70,
+          "shortcutLegendExpanded": false,
+          "showNextUp": true,
+          "showQuickAdd": false,
+          "showShortcutLegend": false,
+          "showUpcomingDays": false,
+          "showWorkingLocation": false,
           "showYearProgress": false,
           "verticalFormat": "HH\n—\nmm",
-          "weekStartDay": "Monday",
-          "showWorkingLocation": false,
-          "agendaPlacement": "beside",
-          "showShortcutLegend": false,
-          "showQuickAdd": false,
-          "showNextUp": true,
-          "showUpcomingDays": false,
-          "shortcutLegendExpanded": false,
-          "language": "en",
-          "duringEvent": "firstMinutes"
-        },
+          "weekStartDay": "Monday"
+        }
+      ],
+      "centerBegin": [
         {
-          "id": "omarchy.keyboard-layout"
-        },
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
         {
           "id": "omarchy.weather"
         },
@@ -41,10 +42,12 @@
       ],
       "left": [
         {
-          "id": "omarchy.menu"
+          "id": "almorus.workspace-apps"
         },
         {
-          "id": "omarchy.workspaces"
+          "id": "konochi.konobeat",
+          "labelFormat": "song-artist",
+          "rhythmStyle": "peak"
         }
       ],
       "right": [
@@ -52,19 +55,22 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "akitaonrails.ai-usagebar",
-          "barWindow": "session",
-          "colorCodeUsage": false,
-          "lastSelectedEntryId": "openai",
-          "showAll": false,
-          "showProvider": false,
-          "showValue": true
+          "dnd": true,
+          "focus": 50,
+          "id": "techywilbur.pomodoro",
+          "overlay": true,
+          "sound": true
         },
         {
-          "id": "omaplug"
+          "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "omarchy.monitor"
+          "id": "omarchy.agents",
+          "providers": {
+            "codex": {
+              "enabled": false
+            }
+          }
         },
         {
           "id": "omarchy.network"
@@ -73,15 +79,33 @@
           "id": "omarchy.bluetooth"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
-          "id": "omarchy.power"
+          "id": "omarchy.power",
+          "showPercentage": false
         }
-      ]
+      ],
+      "tray": []
     },
-    "position": "top",
-    "transparent": true
+    "position": "top"
+  },
+  "dock": {
+    "background": "auto",
+    "pinned": [
+      "com.thisisgm.flea",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omarchy-agent",
+      "omacalc",
+      "omawrite",
+      "Game Vibes"
+    ],
+    "position": "bottom",
+    "visibility": "off"
   },
   "idle": {
     "lock": 300,
@@ -89,7 +113,10 @@
   },
   "plugins": [
     {
-      "id": "typecraft.oma-cast"
+      "id": "typecraft.omacast"
+    },
+    {
+      "id": "io.github.itsthecsguy.makase"
     }
   ],
   "version": 1
