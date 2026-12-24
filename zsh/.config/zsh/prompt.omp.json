@@ -27,14 +27,7 @@
             "branch_icon": "",
             "commit_icon": "@"
           }
-        }
-      ]
-    },
-    {
-      "type": "prompt",
-      "alignment": "left",
-      "newline": true,
-      "segments": [
+        },
         {
           "type": "text",
           "style": "plain",
@@ -42,7 +35,7 @@
           "foreground_templates": [
             "{{ if gt .Code 0 }}red{{ end }}"
           ],
-          "template": "❯"
+          "template": " ❯"
         }
       ]
     },
