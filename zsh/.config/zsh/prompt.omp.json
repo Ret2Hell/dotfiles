@@ -1,0 +1,141 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "disable_notice": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "blue",
+          "template": "{{ .Path }}",
+          "options": {
+            "style": "full"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "242",
+          "template": " {{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}*{{ end }}{{ if or .Ahead .Behind }} <cyan>{{ if .Behind }}⇣{{ end }}{{ if .Ahead }}⇡{{ end }}</>{{ end }}",
+          "options": {
+            "branch_icon": "",
+            "commit_icon": "@"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "magenta",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}red{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "yellow",
+          "template": " {{ .FormattedMs }}",
+          "options": {
+            "threshold": 5000,
+            "style": "round"
+          }
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "242",
+          "template": " {{ .Venv }}",
+          "options": {
+            "display_mode": "environment",
+            "home_enabled": true
+          }
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "242",
+          "template": "{{ if or .Root .SSHSession }} {{ if .Root }}<white>{{ .UserName }}</>{{ else }}{{ .UserName }}{{ end }}@{{ .HostName }}{{ end }}"
+        }
+      ]
+    }
+  ],
+  "shell_integration": true,
+  "tooltips_action": "extend",
+  "tooltips": [
+    {
+      "type": "go",
+      "tips": [
+        "go"
+      ],
+      "style": "plain",
+      "foreground": "242",
+      "template": " go {{ .Full }}",
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "node",
+      "tips": [
+        "node"
+      ],
+      "style": "plain",
+      "foreground": "242",
+      "template": " node {{ .Full }}",
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "pnpm",
+      "tips": [
+        "pnpm",
+        "pn",
+        "pnx"
+      ],
+      "style": "plain",
+      "foreground": "242",
+      "template": " pnpm {{ .Full }}",
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "python",
+      "tips": [
+        "python",
+        "python3",
+        "uv"
+      ],
+      "style": "plain",
+      "foreground": "242",
+      "template": " python {{ .Full }}",
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    }
+  ]
+}

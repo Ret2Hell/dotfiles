@@ -16,6 +16,9 @@ zstyle ':z4h:bindkey' keyboard  'pc'
 # Don't start tmux.
 zstyle ':z4h:' start-tmux       no
 
+# Use oh-my-posh (see inits) instead of the bundled powerlevel10k.
+zstyle ':z4h:powerlevel10k' channel   'none'
+
 # Mark up shell's output with semantic information.
 zstyle ':z4h:' term-shell-integration 'yes'
 

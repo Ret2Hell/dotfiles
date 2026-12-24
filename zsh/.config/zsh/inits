@@ -5,3 +5,24 @@ fpath=(~/.config/zsh/completions $fpath)
 if command -v mise &>/dev/null; then
   eval "$(mise activate zsh)"
 fi
+
+# Prompt
+if command -v oh-my-posh &>/dev/null; then
+  eval "$(oh-my-posh init zsh --config $ZDOTDIR/prompt.omp.json --print)"
+
+  # Collapse finished prompts to a bare "❯". oh-my-posh's own transient_prompt
+  # wraps zle-line-init in a nested editor, which breaks z4h's line-init hook.
+  prompt-collapse() {
+    [[ $CONTEXT == start ]] || return 0
+    PS1='%(?.%F{magenta}.%F{red})❯%f ' RPROMPT=
+    zle .reset-prompt
+  }
+  autoload -Uz add-zle-hook-widget
+  add-zle-hook-widget line-finish prompt-collapse
+
+  # line-finish doesn't run on Ctrl-C.
+  TRAPINT() {
+    zle && prompt-collapse
+    return $(( 128 + $1 ))
+  }
+fi
