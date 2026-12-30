@@ -1,5 +1,6 @@
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
+export PYTHON_HISTORY="$HOME/.local/state/python/history"
 
 # Keep PATH entries unique (z4h already adds ~/.local/bin).
 typeset -U path
