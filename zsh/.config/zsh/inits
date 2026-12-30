@@ -26,3 +26,11 @@ if command -v oh-my-posh &>/dev/null; then
     return $(( 128 + $1 ))
   }
 fi
+
+# Atuin owns Ctrl+R (history) and Ctrl+T (agent sessions); Up stays with z4h.
+if command -v atuin &>/dev/null; then
+  export ATUIN_NOBIND=true
+  eval "$(atuin init zsh)"
+  z4h bindkey atuin-search Ctrl+R
+  z4h bindkey atuin-ai-resume Ctrl+T
+fi

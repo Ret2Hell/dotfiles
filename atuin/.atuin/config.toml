@@ -1,0 +1,38 @@
+# Enter runs the selected command; Tab puts it on the prompt to edit.
+enter_accept = true
+
+# After &&, || or |, add to the line instead of replacing it.
+command_chaining = true
+
+# Keep navigation noise out of history. Chained commands such as
+# `cd app && pnpm build` are still recorded.
+history_filter = [
+  "^(cd|ls|lsa|z|zi)( [^&;|]*)?$",
+  "^(pwd|clear|exit|c|n|lg|history)$",
+
+  # Literal credentials. References such as `$API_KEY` are still recorded.
+  '''(?i)(^|[^a-z0-9_])[a-z0-9_]*(_key|_token|_secret|password|passwd)=["']?[^\s"'$]''',
+  '''(?i)bearer\s+[^\s"'$<]''',
+  '''(?i)--(password|token|api-key|secret)[= ]["']?[^\s"'$-]''',
+  '''://[^/\s:@]+:[^/\s@$]+@''',
+]
+
+# Local only for now.
+auto_sync = false
+search_mode = "daemon-fuzzy"
+
+[daemon]
+enabled = true
+autostart = true
+
+# Ctrl+R cycles through these. Move "workspace" (the current git repo) first once
+# there is enough new history: imported commands have no directory.
+[search]
+filters = ["global", "workspace", "directory", "session"]
+
+[ui]
+columns = ["exit", "duration", "time", { type = "directory", width = 24 }, "command"]
+
+[threads]
+enabled = true
+filter_mode = "workspace"
