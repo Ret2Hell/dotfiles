@@ -12,4 +12,3 @@ zsh/.config/zsh/*.zwc
 *.bak.*
 omarchy/.config/omarchy/current/
 **/node_modules/
-omarchy/.config/omarchy/shell.json
