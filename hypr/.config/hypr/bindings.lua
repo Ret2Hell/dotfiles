@@ -71,7 +71,6 @@ end
 
 -- Open Claude Desktop instead of the ChatGPT web app.
 o.rebind("SUPER + SHIFT + A", "Claude", { launch = "claude-desktop", focus = "^com\\.anthropic\\.Claude$" })
-o.bind("SUPER + CTRL + M", "Makase", { panel = "io.github.itsthecsguy.makase" }) -- makase:18f0a49877ddf08ca506.0
 
 -- Open Recto, or go to its window if it is already open.
 o.bind("SUPER + SHIFT + R", "Recto", { launch = "recto", focus = "^recto$" })
