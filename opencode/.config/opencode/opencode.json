@@ -1,7 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.2-sol",
+  "model": "opencode/deepseek-v4.1-flash-free",
   "providers": {
+    "opencode": {
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      }
+    },
     "openai": {
       "settings": {
         "textVerbosity": "low"
@@ -17,7 +26,7 @@
   },
   "agents": {
     "explore": {
-      "model": "openai/gpt-6-luna#max"
+      "model": "opencode/deepseek-v4.1-flash-free"
     }
   },
   "mcp": {
