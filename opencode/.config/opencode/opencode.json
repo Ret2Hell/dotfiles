@@ -19,5 +19,15 @@
     "explore": {
       "model": "openai/gpt-6-luna#max"
     }
+  },
+  "mcp": {
+    "atuin": {
+      "type": "local",
+      "command": [
+        "/usr/bin/atuin",
+        "mcp"
+      ],
+      "enabled": true
+    }
   }
 }
